@@ -184,3 +184,7 @@ function pv_articles_template($template){
 }
 add_filter('template_include','pv_articles_template');
 add_action('after_switch_theme',function(){pv_articles_rewrite();flush_rewrite_rules();});
+
+
+/* Modern 2026 preview additions. */
+require_once get_template_directory() . '/inc/modern-2026.php';
