@@ -331,3 +331,20 @@ Text Domain: prodvizhenie
 @media(max-width:760px){.menu-dropdown-wrap{display:none}.mobile-menu.open{display:block}.articles-page h1{font-size:36px}}
 
 .articles-list-head{margin-top:48px}.page-content{margin-bottom:25px}.page-content:empty{display:none}.mobile-service-extra{margin-top:14px;padding-top:12px;border-top:1px solid #e5e9f3}.mega-extra{min-width:0}
+
+
+/* Header contact fix — keep the phone number and call button separate on inner pages. */
+.topbar-inner{min-width:0}
+.top-contact{flex:0 0 auto;min-width:max-content;gap:7px}
+.top-phone,.top-call{flex:0 0 auto;white-space:nowrap}
+.top-phone{display:flex;align-items:center}
+.top-call{display:inline-flex;align-items:center;justify-content:center}
+@media(max-width:1320px){
+  .top-center{display:none}
+  .topbar-inner{gap:12px}
+  .top-contact{margin-left:auto}
+}
+@media(max-width:1120px){
+  .top-location{display:none}
+  .top-contact{margin-left:auto}
+}
