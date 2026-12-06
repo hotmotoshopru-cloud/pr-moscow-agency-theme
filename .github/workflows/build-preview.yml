@@ -1,0 +1,42 @@
+name: Build WordPress preview theme
+on:
+  push:
+    branches:
+      - preview/modern-bento-2026
+    paths:
+      - '**.php'
+      - '**.css'
+      - '**.js'
+      - '.github/workflows/build-preview.yml'
+  workflow_dispatch:
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout preview branch
+        uses: actions/checkout@v4
+      - name: Validate PHP syntax
+        run: |
+          find . -type f -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Validate theme metadata and required files
+        run: |
+          test -f style.css
+          test -f functions.php
+          test -f index.php
+          grep -q '^Theme Name:' style.css
+          grep -q '^Version: 25.0.0' style.css
+          test -f inc/modern-2026.php
+          test -f assets/css/modern-2026.css
+          test -f assets/js/modern-2026.js
+      - name: Build installable theme ZIP
+        run: |
+          mkdir -p dist
+          zip -r dist/PRodvizhenie-Modern-Editorial-2026-Preview.zip . \
+            -x '.git/*' '.github/*' 'dist/*' 'node_modules/*' 'vendor/*' '*.map'
+          unzip -t dist/PRodvizhenie-Modern-Editorial-2026-Preview.zip
+      - name: Upload installable ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: PRodvizhenie-Modern-Editorial-2026-Preview
+          path: dist/PRodvizhenie-Modern-Editorial-2026-Preview.zip
+          retention-days: 14
